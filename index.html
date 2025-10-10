@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Storage Optimiser by SWC</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="bg"></div>
+  <header class="topbar">
+    <h1>Storage Optimiser by SWC</h1>
+    <div class="actions">
+      <button id="btnChoose" class="btn">Pick files</button>
+      <input id="filePicker" type="file" multiple webkitdirectory directory hidden />
+      <label class="switch">
+        <input id="darkToggle" type="checkbox" />
+        <span class="slider"></span>
+      </label>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card intro">
+      <h2>Free up space the smart way</h2>
+      <p>Scan your phone files privately in the browser. Find the biggest space hogs, spot duplicates, and compress oversized photos. Nothing leaves your device.</p>
+
+      <div class="controls">
+        <div class="control">
+          <label>Preview image max width</label>
+          <input id="maxWidth" type="number" min="256" max="4096" value="1920" />
+        </div>
+        <div class="control">
+          <label>JPEG quality</label>
+          <input id="jpgQuality" type="range" min="40" max="95" value="80" />
+          <span id="jpgQualityVal">80</span>
+        </div>
+        <div class="control">
+          <label>Hash accuracy</label>
+          <select id="hashMode">
+            <option value="fast">Fast sample</option>
+            <option value="full">Full file</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card" id="summaryCard">
+        <h3>Summary</h3>
+        <ul id="summaryList"></ul>
+        <div id="typeBreakdown" class="chips"></div>
+      </div>
+
+      <div class="card">
+        <h3>Largest files</h3>
+        <div class="tableWrap">
+          <table id="largestTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Size</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Suspected duplicates</h3>
+        <p class="muted">Files with the same size and hash are grouped. Review before deletion in your gallery or files app.</p>
+        <div id="dupeGroups"></div>
+      </div>
+
+      <div class="card">
+        <h3>Image compressor</h3>
+        <div class="dropZone" id="dropZone">Drop photos here or click to select</div>
+        <input id="imgPicker" type="file" accept="image/*" multiple hidden />
+        <div id="compressList" class="thumbs"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built with privacy in mind. All processing happens locally in your browser.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+
+</html>
