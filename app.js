@@ -237,3 +237,18 @@ document.addEventListener('click', e => {
   // The thumb is already created in queueImageThumb after reading
   // Nothing extra to do here
 });
+
+// Sharing preset
+;(() => {
+  const field = id => document.getElementById(id);
+  const control = field('toolExtra');
+  control.addEventListener('click', () => {
+    const values = {"maxWidth": 1280, "jpgQuality": 75};
+    for (const [key, value] of Object.entries(values)) {
+      const input = field(key);
+      input.value = value;
+      input.dispatchEvent(new Event('input', {bubbles: true}));
+      input.dispatchEvent(new Event('change', {bubbles: true}));
+    }
+  });
+})();
